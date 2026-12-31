@@ -33,12 +33,18 @@ void main() {
   color = vec4(mix(back, texture(photo, near).rgb, texture(map, near).r), 1.0);
 }`;
 
-const load = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
+// Bitmaps decoded up front. Uploading an <img> directly can give an empty
+// texture in some browsers, which would turn the person into a black shape.
+const load = async src => {
+  const r = await fetch(src);
+  if (!r.ok) throw new Error(`${src}: ${r.status}`);
+  return createImageBitmap(await r.blob());
+};
 
 async function start() {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
   if (!gl) return;
-  const sources = await Promise.all([img.decode().then(() => img), load(root.dataset.behind), load(root.dataset.map)]);
+  const sources = await Promise.all([img.decode().then(() => load(img.currentSrc)), load(root.dataset.behind), load(root.dataset.map)]);
 
   const program = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
@@ -53,9 +59,10 @@ async function start() {
   const p = gl.getAttribLocation(program, 'p');
   gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
   const at = name => gl.getUniformLocation(program, name);
-  sources.forEach((source, i) => {
+  const textures = sources.map(() => gl.createTexture());
+  const upload = () => sources.forEach((source, i) => {
     gl.activeTexture(gl.TEXTURE0 + i);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.bindTexture(gl.TEXTURE_2D, textures[i]);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -65,7 +72,7 @@ async function start() {
   const U = { crop: at('crop'), cam: at('cam') };
   gl.uniform1f(at('ratio'), img.naturalWidth / img.naturalHeight);
 
-  let W = 0, H = 0, raf = 0, last = 0, visible = true, sway = 0;
+  let W = 0, H = 0, crop, raf = 0, last = 0, visible = true, sway = 0;
   const cam = { x: 0, y: 0, z: 0 }, goal = { x: 0, y: 0, z: 0 };
 
   function size() {
@@ -78,11 +85,32 @@ async function start() {
     const extra = new DOMMatrix(css.transform).a;
     const k = Math.max(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
     const inset = (1 - 1 / extra) / 2;
-    gl.uniform4f(U.crop, ((w - W) * px + W * inset) / w, ((h - H) * py + H * inset) / h, W / extra / w, H / extra / h);
+    crop = [((w - W) * px + W * inset) / w, ((h - H) * py + H * inset) / h, W / extra / w, H / extra / h];
+    gl.uniform4f(U.crop, ...crop);
   }
   function draw() {
     gl.uniform3f(U.cam, cam.x, cam.y, cam.z);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // Seen straight on, the render must look like the photo it replaces.
+  function matchesPhoto() {
+    const c = document.createElement('canvas'), n = 24;
+    c.width = n * 2; c.height = n;
+    const g = c.getContext('2d', { willReadFrequently: true }), w = img.naturalWidth, h = img.naturalHeight;
+    g.imageSmoothingQuality = 'high';
+    draw();
+    // Shrink through a middle size, so both are averaged rather than sampled.
+    const mid = document.createElement('canvas'), m = mid.getContext('2d');
+    mid.width = mid.height = n * 8;
+    m.imageSmoothingQuality = 'high';
+    m.drawImage(canvas, 0, 0, n * 8, n * 8);
+    g.drawImage(mid, n, 0, n, n);
+    m.drawImage(img, crop[0] * w, crop[1] * h, crop[2] * w, crop[3] * h, 0, 0, n * 8, n * 8);
+    g.drawImage(mid, 0, 0, n, n);
+    const a = g.getImageData(0, 0, n, n).data, b = g.getImageData(n, 0, n, n).data;
+    let off = 0;
+    for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 120) off++;
+    return off < n * n * 0.04;
   }
   function tick(now) {
     raf = 0;
@@ -108,6 +136,15 @@ async function start() {
     if (performance.now() - last > 100) last = performance.now() - 16;
     raf = requestAnimationFrame(tick);
   }
+
+  size();
+  for (let tries = 0; ; tries++) {
+    upload();
+    if (matchesPhoto()) break;
+    if (tries === 2) throw new Error('the 3D view did not match the photo');
+    await new Promise(r => setTimeout(r, 150));
+  }
+  sources.forEach(s => s.close());
 
   const clamp = v => Math.max(-1, Math.min(1, v));
   let from = null;
