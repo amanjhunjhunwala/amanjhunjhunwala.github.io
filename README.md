@@ -20,7 +20,7 @@ Each is one file in `assets/js`, and `stage.js` holds the shared canvas loop and
 - `sonar.js`: occupancy mapping from ultrasonic echoes
 - `road.js`: lane-change planner
 - `room.js`: labelled point cloud
-- `scientist.js`: genetic programming that rediscovers physical laws
+- `scientist.js`: genetic programming that rediscovers time dilation
 - `star.js`: period finding for a pulsating star
 
 ## Running locally
