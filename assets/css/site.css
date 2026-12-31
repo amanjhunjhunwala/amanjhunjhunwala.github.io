@@ -97,56 +97,39 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 .maze__say { line-height: 1.4; min-height: 2.8em; }
 .maze__buttons { justify-self: end; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-/* Work */
-.lead { padding: var(--gap) var(--gutter) 0; }
-.job { margin-top: var(--gap); }
-.job__text > * + *, .job__text > div > * + * { margin-top: 1.2rem; }
-.job__text p { max-width: 34rem; }
-.job__with { color: var(--soft); font-size: 1.0625rem; line-height: 1.45; }
-.job__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1rem; }
-.job__controls p:first-child { margin-right: auto; }
-.job__hint { color: var(--soft); }
+/* Work. Every job has the same shape: a ruled header naming the company, then
+   text on the left and something to play with on the right. */
+.work { padding: var(--gap) var(--gutter) 0; }
+.job { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1.8rem, 3vw, 2.8rem) 5vw; margin-top: clamp(4.5rem, 8vw, 7.5rem); scroll-margin-top: 2rem; }
+.work > h2 + .job { margin-top: 2rem; }
+.job__head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; border-top: 3px solid var(--ink); padding-top: 1.1rem; }
+.job__head h3 { grid-row: span 2; font-size: clamp(1.65rem, 2.5vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+.job__head p { grid-column: 2; font-weight: 700; }
+.job__head .job__when { font-weight: 400; color: var(--soft); }
+.job h4 { margin: 0; font-size: clamp(1.3rem, 1.75vw, 1.6rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.22; text-wrap: balance; }
+.job__text p { margin-top: 1rem; max-width: 36rem; }
+.job__toy canvas { width: 100%; }
+.job__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.1rem; }
+.job__controls p { flex: 1 1 100%; min-height: 1.55em; }
+.job__controls button { background: transparent; color: var(--ink); }
+.job__controls button[aria-pressed=true] { background: var(--ink); color: var(--free); }
+.job__controls button:hover { background: var(--magenta); color: #fff; }
 
-.job--road .job__text, .job__star .job__text { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 6vw; padding: 0 var(--gutter); }
-.job--road .job__text > *, .job__star .job__text > * { margin: 0; }
-
-.job--road canvas { width: 100%; height: clamp(190px, 21vw, 300px); margin: 2.8rem 0 1.4rem; cursor: crosshair; }
-.job--road .job__controls { padding: 0 var(--gutter); }
-
-.job--sketch, .job--sonar, .job--room, .job--sci { display: grid; align-items: center; gap: 2rem 5vw; }
-.job--sketch { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); padding: 0 var(--gutter); }
-.job--sketch .job__text { grid-column: 2; grid-row: 1; }
-.job--sketch canvas { width: 100%; aspect-ratio: 16 / 9; outline: 1px solid var(--line); cursor: crosshair; touch-action: none; }
-.job__slide p { margin-top: 0.9rem; font-weight: 700; min-height: 1.55em; }
-.job--sonar { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); padding-left: var(--gutter); }
-.job--sonar canvas { width: 100%; aspect-ratio: 19 / 10.4; cursor: crosshair; touch-action: manipulation; }
-.job--room { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); padding-right: var(--gutter); }
-.job--room .job__text { grid-column: 2; grid-row: 1; }
-.job--room canvas { width: 100%; height: clamp(320px, 48vw, 660px); cursor: grab; touch-action: pan-y; }
+.job--sketch canvas { aspect-ratio: 16 / 9; outline: 1px solid var(--line); cursor: crosshair; touch-action: none; }
+.job--sonar canvas { aspect-ratio: 19 / 10.4; cursor: crosshair; touch-action: manipulation; }
+.job--road canvas { height: clamp(190px, 18vw, 270px); cursor: crosshair; }
+.job--room canvas { height: clamp(300px, 38vw, 560px); cursor: grab; touch-action: pan-y; }
 .job--room canvas:active { cursor: grabbing; }
-.range { display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; max-width: 26rem; }
+.range { display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; margin-top: 1.1rem; }
 .range span:nth-child(2) { text-align: right; }
 .range input { grid-column: 1 / -1; }
-
-.job--sci { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding: 0 var(--gutter); }
-.job--sci canvas { width: 100%; height: clamp(320px, 42vw, 560px); }
-.job__text .formula { font-size: clamp(1.7rem, 3.1vw, 2.7rem); font-weight: 600; line-height: 1.2; min-height: 2.4em; display: flex; align-items: end; max-width: none; }
-.formula i { font-weight: 600; }
-.job__note { min-height: 3.1em; }
-.tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.tabs button { background: transparent; color: var(--ink); }
-.tabs button[aria-pressed=true] { background: var(--ink); color: var(--free); }
-.tabs button:hover { background: var(--magenta); color: #fff; }
-
-.job--star { background: var(--ink); color: var(--free); padding: clamp(3.5rem, 8vw, 7rem) 0; }
-.job--star canvas { width: 100%; height: clamp(240px, 27vw, 380px); margin: 2.5rem 0 1rem; }
-.job--star .job__with, .job--star .job__hint { color: #b5c6c1; }
-.job--star .job__controls { padding: 0 var(--gutter); display: grid; grid-template-columns: auto 1fr auto; gap: 0.4rem 2.4rem; }
-.job--star code { font: 500 clamp(1.1rem, 1.9vw, 1.6rem)/1.3 "Overpass Mono", ui-monospace, monospace; }
-.job--star code b { color: var(--yellow); font-weight: 700; }
-.job--star button { background: var(--free); color: var(--ink); border-color: var(--free); }
-.job--star button:hover { background: var(--magenta); border-color: var(--magenta); color: #fff; }
-.job--star .job__hint { grid-column: 1 / -1; min-height: 1.6em; }
+.job--scientist canvas { height: clamp(300px, 32vw, 460px); }
+.formula { font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 600; line-height: 1.2; min-height: 1.2em; margin-bottom: 1.1rem; }
+.sky { background: var(--ink); color: var(--free); padding: clamp(1.2rem, 2.4vw, 2.2rem) 0 0.8rem; }
+.sky canvas { height: clamp(220px, 22vw, 320px); }
+.sky code { display: block; padding: 1.2rem 1.4rem 0; font: 500 clamp(1.05rem, 1.5vw, 1.35rem)/1.3 "Overpass Mono", ui-monospace, monospace; }
+.sky code b { color: var(--yellow); font-weight: 700; }
+.sky input[type=range] { width: calc(100% - 2.8rem); margin: 0 1.4rem; }
 
 /* Lists, writing */
 .lists { display: grid; grid-template-columns: 6fr 5fr; gap: 3.5rem 7vw; padding: var(--gap) var(--gutter) 0; }
@@ -199,6 +182,9 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 @media (max-width: 1000px) {
   .maze__foot { grid-template-columns: auto 1fr; }
   .maze__buttons { grid-column: 1 / -1; justify-self: start; }
+  .job { grid-template-columns: minmax(0, 1fr); }
+  .job__head p { grid-column: 1; }
+  .job__head h3 { grid-row: auto; margin-bottom: 0.3rem; }
 }
 
 @media (max-width: 760px) {
@@ -216,16 +202,11 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
   .maze__intro { grid-area: intro; justify-self: start; align-self: start; width: auto; max-width: 27rem; }
   .maze__foot { grid-template-columns: 1fr; gap: 0.7rem; }
   .maze__buttons button { padding-inline: 0.8em; }
-  .job--road .job__text, .job__star .job__text, .job--sketch, .job--sonar, .job--room, .job--sci, .lists, .cv { grid-template-columns: minmax(0, 1fr); }
-  .job--sketch .job__text, .job--room .job__text { grid-column: 1; }
+  .formula { min-height: 2.4em; display: flex; align-items: end; }
+  .lists, .cv { grid-template-columns: minmax(0, 1fr); }
   .job--sketch canvas { aspect-ratio: 4 / 3; }
-  .job--sonar, .job--room { padding-inline: 0; }
-  .job--sonar .job__text, .job--room .job__text { padding: 0 var(--gutter); }
   .foot__ways { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
-  .job__controls p:first-child { flex-basis: 100%; }
-  .job--star .job__controls { grid-template-columns: 1fr; }
-  .job--star button { justify-self: start; }
-  }
+}
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 

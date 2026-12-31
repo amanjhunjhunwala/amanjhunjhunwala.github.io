@@ -20,107 +20,145 @@ modules: [depth.js, sketch.js, sonar.js, road.js, room.js, scientist.js, star.js
 </header>
 
 <main id="main">
-  <section class="lead" id="work">
-    <h2>Now I work on AI at Graviton Research Capital</h2>
-  </section>
+  <section class="work" id="work">
+    <h2>Work</h2>
 
-  <article class="job job--sketch" id="microsoft" data-sketch>
-    <div class="job__text">
-      <h2>Helping PowerPoint choose its models</h2>
-      <p>At Microsoft I led deployments of open-source models for PowerPoint and Clipchamp. I also led the work of plugging different models into the PowerPoint agent and finding out which were good, reliable and ready to ship. Before that I put multimodal models into Clipchamp’s mobile and desktop apps.</p>
-      <p>The agent’s job is to get from a rough idea to a finished slide. This toy does it with a sketch: scribble a diagram and it tidies it up.</p>
-      <p class="job__with">Senior Applied Scientist, 2024 to 2026</p>
-      <p class="tabs">
-        <button type="button" data-example>Another example</button>
-        <button type="button" data-undo>Undo</button>
-        <button type="button" data-clear>Clear</button>
-      </p>
-    </div>
-    <div class="job__slide">
-      <canvas role="img" aria-label="A blank slide to draw on. Rough boxes, circles, arrows and squiggles turn into neat, aligned shapes and text."></canvas>
-      <p data-status role="status">Draw boxes, circles, arrows, and squiggles for text.</p>
-    </div>
-  </article>
+    <article class="job" id="graviton">
+      <header class="job__head">
+        <h3>Graviton Research Capital</h3>
+        <p>AI</p>
+        <p class="job__when">Since December 2026</p>
+      </header>
+    </article>
 
-  <article class="job job--sonar" id="nvidia" data-sonar>
-    <div class="job__text">
-      <h2>Fusing radar, cameras and ultrasound</h2>
-      <p>At NVIDIA I led the networks behind the machine learning stack for robots (Isaac) and cars (Drive), from architecture and training to models answering in 10 milliseconds on embedded hardware. Our multimodal model combined radar, cameras and ultrasonic sensors, and several patent filings came out of the work.</p>
-      <p>This toy shows the ultrasonic part on its own. A parking sensor knows how far away something is, but not in which direction. Each blue arc is one echo. Drive around and let them add up to a map.</p>
-      <p class="job__with">Two internships in 2018, then 2019 to 2024</p>
-      <p class="tabs">
-        <button type="button" data-truth aria-pressed="false">Show the real cars</button>
-        <button type="button" data-clear>Wipe the map</button>
-      </p>
-      <p class="job__hint">Pick a spot on the map to drive there. Arrow keys work too.</p>
-    </div>
-    <canvas tabindex="0" role="application" aria-label="Car park seen from above. A pink car maps parked cars using ultrasonic echoes. Use the arrow keys to drive."></canvas>
-  </article>
-
-  <article class="job job--road" id="waterloo" data-road>
-    <div class="job__text">
-      <h2>Teaching a car to change its mind</h2>
-      <div>
-        <p>At the University of Waterloo I worked on Autonomoose, a self-driving car. My part was behaviour planning: deciding when to follow, pass or wait. I took reinforcement learning policies for it from prototype to the real car, and wrote my thesis on distilling them while they run.</p>
-        <p class="job__with">Master’s research, 2017 to 2019</p>
-      </div>
-    </div>
-    <canvas role="img" aria-label="Animated three-lane road. A pink car weighs up staying in its lane or moving left or right, and overtakes slower traffic."></canvas>
-    <div class="job__controls">
-      <p>The pink car is <strong data-say>keeping its lane</strong>. Dotted lines are the futures it turned down.</p>
-      <button type="button" data-moose>Release a moose</button>
-      <button type="button" data-pause>Pause</button>
-      <p class="job__hint">Or pick a spot on the road.</p>
-    </div>
-  </article>
-
-  <article class="job job--room" id="eth" data-room>
-    <div class="job__text">
-      <h2>Giving a map a memory of what things are</h2>
-      <p>A depth camera sees a cloud of points. At ETH Zurich’s Autonomous Systems Lab I used deep learning to work out which points were a chair and which were a wall, then stored that meaning in the 3D map itself. The networks ran live on a tablet.</p>
-      <p class="job__with">Research at ETH Zurich with Google’s Project Tango, 2017</p>
-      <label class="range">
-        <span>Raw depth</span><span>Meaning</span>
-        <input type="range" min="0" max="100" step="0.5" value="0" aria-label="How much of the scan has been labelled">
-      </label>
-    </div>
-    <canvas role="img" aria-label="A 3D point cloud of a room. As the slider moves, points are coloured and named: table, chair, sofa, shelf, plant and lamp."></canvas>
-  </article>
-
-  <article class="job job--sci" id="caltech" data-scientist>
-    <div class="job__text">
-      <h2>Breeding a scientist</h2>
-      <p>Project Maxwell at Caltech asked whether a machine could do physics by itself. I wrote fast evolutionary search on GPUs that ran virtual experiments and inferred the laws behind them. This one starts from random formulas and only gets the yellow dots.</p>
-      <p class="formula" data-formula></p>
-      <p class="job__note" data-note></p>
-      <p class="tabs">
-        <button type="button" data-law="planets">Planets</button>
-        <button type="button" data-law="pendulum">Pendulum</button>
-        <button type="button" data-law="clocks">Moving clocks</button>
-      </p>
-      <p class="job__with">SURF Fellowship, summer 2016</p>
-    </div>
-    <canvas role="img" aria-label="Chart of measurements, with many candidate formulas drawn as curves and the best one in pink."></canvas>
-  </article>
-
-  <article class="job job--star" id="astropython" data-star>
-    <div class="job__star">
+    <article class="job job--sketch" id="microsoft" data-sketch>
+      <header class="job__head">
+        <h3>Microsoft</h3>
+        <p>Senior Applied Scientist</p>
+        <p class="job__when">2024 to 2026</p>
+      </header>
       <div class="job__text">
-        <h2>Python for people who look up</h2>
-        <div>
-          <p>For Google Summer of Code I designed and built AstroPython, a home for astronomers to share what they know about Python. This is the sort of thing they would share: a star was measured at 130 random moments. Find the period at which it pulses.</p>
-          <p class="job__with">Harvard-Smithsonian Center for Astrophysics, summer 2015</p>
+        <h4>Helping PowerPoint choose its models</h4>
+        <p>I led deployments of open-source models for PowerPoint and Clipchamp. I also led the work of plugging different models into the PowerPoint agent and finding out which were good, reliable and ready to ship. Before that I put multimodal models into Clipchamp’s mobile and desktop apps.</p>
+      </div>
+      <div class="job__toy">
+        <canvas role="img" aria-label="A blank slide to draw on. Rough boxes, circles, arrows and squiggles turn into neat, aligned shapes and text."></canvas>
+        <div class="job__controls">
+          <p data-status role="status">Draw boxes, circles, arrows, and squiggles for text.</p>
+          <button type="button" data-example>Another example</button>
+          <button type="button" data-undo>Undo</button>
+          <button type="button" data-clear>Clear</button>
         </div>
       </div>
-      <canvas role="img" aria-label="Brightness measurements of a star, folded at the chosen period and shown over two cycles."></canvas>
-      <div class="job__controls">
-        <code>phase = (t / <b data-code>3.100</b>) % 1</code>
-        <input type="range" min="2" max="9" step="0.002" value="3.1" aria-label="Period in days">
-        <button type="button" data-find>Find it for me</button>
-        <p class="job__hint" data-note aria-live="polite"></p>
+    </article>
+
+    <article class="job job--sonar" id="nvidia" data-sonar>
+      <header class="job__head">
+        <h3>NVIDIA</h3>
+        <p>Senior AI R&amp;D Engineer</p>
+        <p class="job__when">2019 to 2024, after two internships in 2018</p>
+      </header>
+      <div class="job__text">
+        <h4>Fusing radar, cameras and ultrasound</h4>
+        <p>I led the networks behind the machine learning stack for robots (Isaac) and cars (Drive), from architecture and training to models answering in 10 milliseconds on embedded hardware. Our multimodal model combined radar, cameras and ultrasonic sensors, and several patent filings came out of the work.</p>
+        <p>This toy shows the ultrasonic part on its own. A parking sensor knows how far away something is, but not in which direction. Each blue arc is one echo. Drive around and let them add up to a map.</p>
       </div>
-    </div>
-  </article>
+      <div class="job__toy">
+        <canvas tabindex="0" role="application" aria-label="Car park seen from above. A pink car maps parked cars using ultrasonic echoes. Use the arrow keys to drive."></canvas>
+        <div class="job__controls">
+          <p>Pick a spot on the map to drive there. Arrow keys work too.</p>
+          <button type="button" data-truth aria-pressed="false">Show the real cars</button>
+          <button type="button" data-clear>Wipe the map</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="job job--road" id="waterloo" data-road>
+      <header class="job__head">
+        <h3>University of Waterloo</h3>
+        <p>Graduate researcher, Autonomoose</p>
+        <p class="job__when">2017 to 2019</p>
+      </header>
+      <div class="job__text">
+        <h4>Teaching a car to change its mind</h4>
+        <p>Autonomoose is a self-driving car. My part was behaviour planning: deciding when to follow, pass or wait. I took reinforcement learning policies for it from prototype to the real car, and wrote my thesis on distilling them while they run.</p>
+      </div>
+      <div class="job__toy">
+        <canvas role="img" aria-label="Animated three-lane road. A pink car weighs up staying in its lane or moving left or right, and overtakes slower traffic."></canvas>
+        <div class="job__controls">
+          <p>The pink car is <strong data-say>keeping its lane</strong>. Dotted lines are the futures it turned down.</p>
+          <button type="button" data-moose>Release a moose</button>
+          <button type="button" data-pause>Pause</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="job job--room" id="eth" data-room>
+      <header class="job__head">
+        <h3>ETH Zurich</h3>
+        <p>Researcher, with Google’s Project Tango</p>
+        <p class="job__when">2017</p>
+      </header>
+      <div class="job__text">
+        <h4>Giving a map a memory of what things are</h4>
+        <p>A depth camera sees a cloud of points. At the Autonomous Systems Lab I used deep learning to work out which points were a chair and which were a wall, then stored that meaning in the 3D map itself. The networks ran live on a tablet.</p>
+      </div>
+      <div class="job__toy">
+        <canvas role="img" aria-label="A 3D point cloud of a room. As the slider moves, points are coloured and named: table, chair, sofa, shelf, plant and lamp."></canvas>
+        <label class="range">
+          <span>Raw depth</span><span>Meaning</span>
+          <input type="range" min="0" max="100" step="0.5" value="0" aria-label="How much of the scan has been labelled">
+        </label>
+      </div>
+    </article>
+
+    <article class="job job--scientist" id="caltech" data-scientist>
+      <header class="job__head">
+        <h3>Caltech</h3>
+        <p>Summer Undergraduate Research Fellow</p>
+        <p class="job__when">Summer 2016</p>
+      </header>
+      <div class="job__text">
+        <h4>Breeding a scientist</h4>
+        <p>Project Maxwell asked whether a machine could do physics by itself. I wrote fast evolutionary search on GPUs that ran virtual experiments and inferred the laws behind them.</p>
+        <p>This one starts from random formulas and only gets the yellow dots.</p>
+      </div>
+      <div class="job__toy">
+        <p class="formula" data-formula></p>
+        <canvas role="img" aria-label="Chart of measurements, with many candidate formulas drawn as curves and the best one in pink."></canvas>
+        <div class="job__controls">
+          <p data-note></p>
+          <button type="button" data-law="planets">Planets</button>
+          <button type="button" data-law="pendulum">Pendulum</button>
+          <button type="button" data-law="clocks">Moving clocks</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="job job--star" id="astropython" data-star>
+      <header class="job__head">
+        <h3>Harvard-Smithsonian Center for Astrophysics</h3>
+        <p>Google Summer of Code</p>
+        <p class="job__when">Summer 2015</p>
+      </header>
+      <div class="job__text">
+        <h4>Python for people who look up</h4>
+        <p>I designed and built AstroPython, a home for astronomers to share what they know about Python.</p>
+        <p>This is the sort of thing they would share: a star was measured at 130 random moments. Find the period at which it pulses.</p>
+      </div>
+      <div class="job__toy">
+        <div class="sky">
+          <canvas role="img" aria-label="Brightness measurements of a star, folded at the chosen period and shown over two cycles."></canvas>
+          <code>phase = (t / <b data-code>3.100</b>) % 1</code>
+          <input type="range" min="2" max="9" step="0.002" value="3.1" aria-label="Period in days">
+        </div>
+        <div class="job__controls">
+          <p data-note aria-live="polite"></p>
+          <button type="button" data-find>Find it for me</button>
+        </div>
+      </div>
+    </article>
+  </section>
 
   <section class="lists">
     <div>
