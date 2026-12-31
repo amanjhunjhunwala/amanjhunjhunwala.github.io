@@ -5,7 +5,7 @@
 // were blocked, and once it has touched the goal it plans by sweeping value
 // updates over the transitions it has learned. It never reads `wall` except to
 // find out what happened when it moved.
-import { C, reduced } from './util.js';
+import { C, reduced } from './stage.js';
 
 const DX = [1, 1, 0, -1, -1, -1, 0, 1];
 const DY = [0, 1, 1, 1, 0, -1, -1, -1];

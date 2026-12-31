@@ -1,6 +1,6 @@
 // A synthetic RGB-D scan of a room. The slider moves a plane through the scan;
 // behind it, every point has been given a meaning.
-import { C, stage, reduced, rng } from './util.js';
+import { C, stage, reduced, rng } from './stage.js';
 
 const root = document.querySelector('[data-room]');
 const canvas = root.querySelector('canvas');

@@ -2,5 +2,7 @@
 layout: base
 ---
 {{ content }}
-{% for m in page.modules %}<script type="module" src="{{ '/assets/js/' | append: m | relative_url }}"></script>
+{% assign v = site.time | date: '%s' %}
+<script type="importmap">{ "imports": { "{{ '/assets/js/stage.js' | relative_url }}": "{{ '/assets/js/stage.js' | relative_url }}?v={{ v }}" } }</script>
+{% for m in page.modules %}<script type="module" src="{{ '/assets/js/' | append: m | relative_url }}?v={{ v }}"></script>
 {% endfor %}

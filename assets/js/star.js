@@ -1,6 +1,6 @@
 // Phase folding. A pulsating star was measured on 130 scattered nights-worth of
 // moments; fold time at the right period and its rhythm falls into place.
-import { stage, reduced, rng } from './util.js';
+import { stage, reduced, rng } from './stage.js';
 
 const root = document.querySelector('[data-star]');
 const canvas = root.querySelector('canvas');

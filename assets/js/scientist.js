@@ -1,6 +1,6 @@
 // Genetic programming: a population of random formulas breeds until one of
 // them explains the measurements. Nothing here knows any physics.
-import { C, stage, reduced } from './util.js';
+import { C, stage, reduced } from './stage.js';
 
 const root = document.querySelector('[data-scientist]');
 const canvas = root.querySelector('canvas');

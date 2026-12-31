@@ -1,7 +1,7 @@
 // One slide, many designs. The content never changes: a title, a sentence and
 // four numbers. Each design is a function that says where every piece goes, and
 // the button sends the pieces flying from one design to the next.
-import { C, stage, reduced } from './util.js';
+import { C, stage, reduced } from './stage.js';
 
 const root = document.querySelector('[data-redesign]');
 const canvas = root.querySelector('canvas');
@@ -232,8 +232,7 @@ function step() {
 function draw(ctx, w, h) {
   ctx.fillStyle = now.bg ? paint(now.bg.c) : WHITE;
   ctx.fillRect(0, 0, w, h);
-  if (!scene) return;
-  const shapes = [...new Set([...scene.stack, ...KEYS.slice(0, 7)])];
+  const shapes = [...new Set([...(scene?.stack || []), ...KEYS.slice(0, 7)])];
   for (const key of shapes) {
     const p = now[key];
     if (!p || p.w <= 0 || p.h <= 0) continue;
@@ -258,7 +257,12 @@ const s = stage(canvas, {
   seen() { document.fonts.load('800 20px Overpass').catch(() => {}).then(() => { if (!scene) go(lay('journey', 'dark'), true); }); },
   resize(w, h) {
     W = w; H = h; u = W / 100; v = H / 100;
-    if (!scene) return;
+    if (!scene) {
+      // Until it is scrolled to, show just the sun; the rest builds around it.
+      const { bg, sun } = lay('journey', 'dark').parts;
+      now = { bg: solid(bg), sun: solid(sun) };
+      return;
+    }
     now = {};
     go(lay(scene.design, scene.color));
     clock = 9;

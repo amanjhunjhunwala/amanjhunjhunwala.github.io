@@ -1,7 +1,7 @@
 // Building an occupancy map from ultrasonic sensors. Each ping says how far the
 // nearest thing is, but not in which direction, so one echo is only an arc.
 // The map comes from piling up evidence as the car moves.
-import { C, stage, reduced } from './util.js';
+import { C, stage, reduced } from './stage.js';
 
 const root = document.querySelector('[data-sonar]');
 const canvas = root.querySelector('canvas');

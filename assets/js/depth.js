@@ -4,7 +4,7 @@
 // Three images: the photo, the scenery with the person removed, and a map whose
 // channels are the person's outline, the person's relief and the hills' depth.
 // Without WebGL, or with reduced motion, the plain photo stays as it is.
-import { reduced } from './util.js';
+import { reduced } from './stage.js';
 
 const root = document.querySelector('[data-depth]');
 const img = root.querySelector('img');

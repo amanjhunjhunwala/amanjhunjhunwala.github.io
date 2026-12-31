@@ -1,7 +1,7 @@
 // A small behaviour planner. Five times a second the pink car imagines a few
 // seconds of each option (keep, go left, go right), scores the futures, and
 // commits to the best one.
-import { C, stage, reduced, rng } from './util.js';
+import { C, stage, reduced, rng } from './stage.js';
 
 const root = document.querySelector('[data-road]');
 const canvas = root.querySelector('canvas');

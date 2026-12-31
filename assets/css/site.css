@@ -13,7 +13,7 @@
 
 /* The palette is a robot's map. Grey-green is unexplored, near-white is known.
    Colour is reserved for the demos: pink is the agent, yellow is value, blue
-   is prediction. Keep in step with C in assets/js/util.js. */
+   is prediction. Keep in step with C in assets/js/stage.js. */
 :root {
   --ink: #11181b;
   --soft: #46534f;
@@ -113,6 +113,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 .job__head .job__when { font-weight: 400; color: var(--soft); }
 .job h4 { margin: 0; font-size: clamp(1.3rem, 1.75vw, 1.6rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.22; text-wrap: balance; }
 .job__text p { margin-top: 1rem; max-width: 36rem; }
+.job__toy { position: relative; }
 .job__toy canvas { width: 100%; }
 .job__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.1rem; }
 .job__controls p { flex: 1 1 100%; min-height: 1.55em; }

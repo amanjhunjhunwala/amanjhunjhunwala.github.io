@@ -12,7 +12,7 @@ A Jekyll site, built by GitHub Pages from `master`. There is no other build step
 
 ## Demos
 
-Each is one file in `assets/js`, and `util.js` holds the shared canvas loop and colours.
+Each is one file in `assets/js`, and `stage.js` holds the shared canvas loop and colours.
 
 - `depth.js`: the opening photo, whose viewpoint follows the pointer
 - `maze.js`: the robot on the 404 page that learns its way around the digits
