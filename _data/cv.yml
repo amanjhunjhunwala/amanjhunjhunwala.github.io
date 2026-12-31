@@ -1,0 +1,78 @@
+experience:
+  - org: Microsoft
+    role: Senior Applied Scientist, PowerPoint and Clipchamp
+    place: Delhi, India
+    when: April 2024 to now
+    points:
+      - Lead deployments of the latest open-source models for PowerPoint and Clipchamp workloads.
+      - Lead the integration and evaluation of the PowerPoint agent across several model deployments, comparing quality, reliability and production readiness.
+      - Earlier, deployed multimodal language and vision-language models for the Clipchamp mobile and desktop apps.
+  - org: NVIDIA
+    role: Senior AI R&D Engineer
+    place: Toronto, Canada
+    when: September 2019 to April 2024
+    points:
+      - Led network architecture, training and production deployment for the multimodal machine learning stack used by both Isaac and Drive.
+      - Brought new vision and language research, such as SegFormer and ViT, into production with custom CUDA kernels, network layers and feature parsers.
+      - Built quantized INT8 pipelines on Triton and TensorRT that serve several models in 10 ms, on embedded, cloud and edge hardware.
+      - Built and ran the synthetic and real data pipeline for reinforcement learning policies trained entirely in multi-node simulation, then deployed on real cars and robots.
+  - org: NVIDIA
+    role: Deep Learning Intern, twice
+    place: Bay Area, United States
+    when: April to December 2018
+    points:
+      - Designed and developed a Gym-like toolkit for Isaac, for training vision and reinforcement learning networks with domain randomization across massively parallel simulations in NVIDIA Flex.
+      - Trained hybrid model-based and model-free policies, plus freespace and semantic segmentation networks, entirely in simulation and deployed them on real robots.
+  - org: Autonomoose, University of Waterloo
+    role: Graduate Researcher, machine learning
+    place: Waterloo, Canada
+    when: September 2017 to August 2019
+    points:
+      - Took modular, multitask reinforcement learning policies for autonomous behaviour planning from prototype to production.
+  - org: Autonomous Systems Lab, ETH Zurich, with Google’s Project Tango
+    role: Researcher
+    place: Zurich, Switzerland
+    when: April to August 2017
+    points:
+      - Extended the maplab platform with deep learning for semantic segmentation of Tango RGB-D maps.
+      - Deployed the networks with TensorFlow on Android, so Tango tablets could run them in real time.
+  - org: California Institute of Technology
+    role: SURF Researcher
+    place: Pasadena, United States
+    when: May to August 2016
+    points:
+      - Developed fast evolutionary search algorithms on CUDA for symbolic regression.
+  - org: Harvard-Smithsonian Center for Astrophysics
+    role: Google Summer of Code
+    place: Remote
+    when: April to September 2015
+    points:
+      - Designed and built AstroPython, a community knowledge base for Python in astronomy.
+
+patents:
+  - name: Sensor fusion using ultrasonic sensors for autonomous systems and applications
+    numbers: [US 12332349, US 2024/0176017, US 2024/0176018, US 2025/0199172]
+  - name: Determining occupancy using sensor fusion for autonomous systems and applications
+    numbers: [US 2025/0322653]
+  - name: Determining object information using ultrasonic data for autonomous and semi-autonomous systems and applications
+    numbers: [US 2025/0237762]
+  - name: Ultrasonic data augmentation for autonomous systems and applications
+    numbers: [US 2025/0321580]
+
+education:
+  - org: University of Waterloo
+    role: M.Math in Computer Science
+    when: 2017 to 2019
+    note: "Thesis: Online Sequential Monte-Carlo Distillation of RL Policies"
+  - org: Birla Institute of Technology, Mesra
+    role: B.E. in Computer Science
+    when: 2013 to 2017
+    note: Gold medallist
+
+honors:
+  - { year: 2017, name: Undergraduate Computer Science Gold Medal, note: "First among 400+ computer science students" }
+  - { year: 2017, name: International Masters Students Award, note: University of Waterloo }
+  - { year: 2016, name: MITACS Globalink Fellowship, note: "The Canadian government’s highest undergraduate research honour" }
+  - { year: 2016, name: Caltech SURF Fellowship, note: Summer Undergraduate Research Fellowship }
+  - { year: 2016, name: Microsoft Build the Shield, note: India finalist }
+  - { year: 2015, name: Google Summer of Code, note: Python Software Foundation }

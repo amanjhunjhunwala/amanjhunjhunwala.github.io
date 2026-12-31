@@ -1,0 +1,4 @@
+<ul class="rows">
+  {% for p in site.data.cv.patents %}<li><span><strong>{{ p.name }}</strong>{{ p.numbers | join: ', ' }}</span></li>
+  {% endfor %}
+</ul>

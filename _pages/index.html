@@ -1,0 +1,139 @@
+---
+layout: home
+permalink: /
+title: Aman Jhunjhunwala
+redirect_from:
+  - /about/
+  - /about.html
+modules: [maze.js, sonar.js, road.js, room.js, scientist.js, star.js]
+---
+<header class="maze" data-maze data-start="0.02,0.93" data-start-narrow="0.08,0.56" data-goal-char="10" data-goal-y="0.52">
+  <canvas aria-hidden="true"></canvas>
+  <div class="maze__in">
+    {% include nav.html %}
+    <h1 class="maze__name" data-glyphs><span>Aman</span> <span>Jhunjhunwala</span></h1>
+    <p class="maze__intro"><span data-wall>{{ site.data.profile.intro }}</span></p>
+    <div class="maze__foot">
+      <p class="maze__count" data-wall="box"><strong data-crashes>0</strong> crashes</p>
+      <p class="maze__say" data-wall="box">A robot is learning to cross my name, live in your browser. <span data-status aria-live="polite"></span></p>
+      <p class="maze__buttons">
+        <button type="button" data-wall data-move>Move the goal</button>
+        <button type="button" data-wall data-forget>Start over</button>
+        <button type="button" data-wall data-pause>Pause</button>
+      </p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="lead" id="work">
+    <h2>Today I put new models to work in PowerPoint and Clipchamp</h2>
+    <div>
+      <p>At Microsoft I lead deployments of open-source models, and the work of plugging different models into the PowerPoint agent and finding out which are good, reliable and ready to ship. Before that I put multimodal models into Clipchamp’s mobile and desktop apps.</p>
+      <p>The rest of this page is how I got here. Each piece comes with a small working toy of the problem, rebuilt from scratch. They all run, so go ahead and poke them.</p>
+    </div>
+  </section>
+
+  <article class="job job--sonar" data-sonar>
+    <div class="job__text">
+      <h2>Seeing with sound</h2>
+      <p>At NVIDIA I led the networks behind the machine learning stack for robots (Isaac) and cars (Drive), from architecture and training to models answering in 10 milliseconds on embedded hardware. Several patent filings came out of it, most about ultrasonic sensors.</p>
+      <p>A parking sensor knows how far away something is, but not in which direction. Each blue arc is one echo. Drive around and let them add up to a map.</p>
+      <p class="job__with">Two internships in 2018, then 2019 to 2024</p>
+      <p class="tabs">
+        <button type="button" data-truth aria-pressed="false">Show the real cars</button>
+        <button type="button" data-clear>Wipe the map</button>
+      </p>
+      <p class="job__hint">Pick a spot on the map to drive there. Arrow keys work too.</p>
+    </div>
+    <canvas tabindex="0" role="application" aria-label="Car park seen from above. A pink car maps parked cars using ultrasonic echoes. Use the arrow keys to drive."></canvas>
+  </article>
+
+  <article class="job job--road" data-road>
+    <div class="job__text">
+      <h2>Teaching a car to change its mind</h2>
+      <div>
+        <p>At the University of Waterloo I worked on Autonomoose, a self-driving car. My part was behaviour planning: deciding when to follow, pass or wait. I took reinforcement learning policies for it from prototype to the real car, and wrote my thesis on distilling them while they run.</p>
+        <p class="job__with">Master’s research, 2017 to 2019</p>
+      </div>
+    </div>
+    <canvas role="img" aria-label="Animated three-lane road. A pink car weighs up staying in its lane or moving left or right, and overtakes slower traffic."></canvas>
+    <div class="job__controls">
+      <p>The pink car is <strong data-say>keeping its lane</strong>. Dotted lines are the futures it turned down.</p>
+      <button type="button" data-moose>Release a moose</button>
+      <button type="button" data-pause>Pause</button>
+      <p class="job__hint">Or pick a spot on the road.</p>
+    </div>
+  </article>
+
+  <article class="job job--room" data-room>
+    <div class="job__text">
+      <h2>Giving a map a memory of what things are</h2>
+      <p>A depth camera sees a cloud of points. At ETH Zurich’s Autonomous Systems Lab I used deep learning to work out which points were a chair and which were a wall, then stored that meaning in the 3D map itself. The networks ran live on a tablet.</p>
+      <p class="job__with">Research at ETH Zurich with Google’s Project Tango, 2017</p>
+      <label class="range">
+        <span>Raw depth</span><span>Meaning</span>
+        <input type="range" min="0" max="100" step="0.5" value="0" aria-label="How much of the scan has been labelled">
+      </label>
+    </div>
+    <canvas role="img" aria-label="A 3D point cloud of a room. As the slider moves, points are coloured and named: table, chair, sofa, shelf, plant and lamp."></canvas>
+  </article>
+
+  <article class="job job--sci" data-scientist>
+    <div class="job__text">
+      <h2>Breeding a scientist</h2>
+      <p>Project Maxwell at Caltech asked whether a machine could do physics by itself. I wrote fast evolutionary search on GPUs that ran virtual experiments and inferred the laws behind them. This one starts from random formulas and only gets the yellow dots.</p>
+      <p class="formula" data-formula></p>
+      <p class="job__note" data-note></p>
+      <p class="tabs">
+        <button type="button" data-law="planets">Planets</button>
+        <button type="button" data-law="pendulum">Pendulum</button>
+        <button type="button" data-law="clocks">Moving clocks</button>
+      </p>
+      <p class="job__with">SURF Fellowship, summer 2016</p>
+    </div>
+    <canvas role="img" aria-label="Chart of measurements, with many candidate formulas drawn as curves and the best one in pink."></canvas>
+  </article>
+
+  <article class="job job--star" data-star>
+    <div class="job__star">
+      <div class="job__text">
+        <h2>Python for people who look up</h2>
+        <div>
+          <p>For Google Summer of Code I designed and built AstroPython, a home for astronomers to share what they know about Python. This is the sort of thing they would share: a star was measured at 130 random moments. Find the period at which it pulses.</p>
+          <p class="job__with">Harvard-Smithsonian Center for Astrophysics, summer 2015</p>
+        </div>
+      </div>
+      <canvas role="img" aria-label="Brightness measurements of a star, folded at the chosen period and shown over two cycles."></canvas>
+      <div class="job__controls">
+        <code>phase = (t / <b data-code>3.100</b>) % 1</code>
+        <input type="range" min="2" max="9" step="0.002" value="3.1" aria-label="Period in days">
+        <button type="button" data-find>Find it for me</button>
+        <p class="job__hint" data-note aria-live="polite"></p>
+      </div>
+    </div>
+  </article>
+
+  <section class="lists">
+    <div>
+      <h2>Patents and applications</h2>
+      {% include patents.html %}
+    </div>
+    <div>
+      <h2>Honours</h2>
+      <ul class="rows">
+        {% for h in site.data.cv.honors %}<li><span class="rows__key">{{ h.year }}</span><span><strong>{{ h.name }}</strong>{{ h.note }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <p class="lists__end">I’m a product of the time, effort and mentorship of many generous people, and I’m grateful to all of them. <a href="{{ '/cv/' | relative_url }}">Read the full CV</a></p>
+  </section>
+
+  <section class="writing">
+    <h2>Writing</h2>
+    <p>The ability to write long posts is a lost art. I fell victim to the attention deficit plaguing my generation.</p>
+    {% for post in site.posts limit: 4 %}
+    <a class="writing__post" href="{{ post.url | relative_url }}"><span>{{ post.title }}</span> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %Y' }}</time></a>
+    {% endfor %}
+  </section>
+</main>

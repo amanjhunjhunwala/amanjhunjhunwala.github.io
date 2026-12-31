@@ -1,0 +1,15 @@
+# The home page introduction and contact details.
+# Update `intro` first when your job changes. Jobs live in cv.yml.
+intro: >-
+  I’m a senior applied scientist at Microsoft in Delhi. Before that I was at
+  NVIDIA, teaching cars and robots to see and decide.
+
+email_user: amanjjw
+email_host: gmail.com
+
+links:
+  - { name: GitHub, url: "https://github.com/amanjhunjhunwala" }
+  - { name: LinkedIn, url: "https://www.linkedin.com/in/amanjhunjhunwala" }
+  - { name: X, url: "https://x.com/x_calibre13" }
+  - { name: Instagram, url: "https://www.instagram.com/aman.jhunjhunwala" }
+  - { name: Facebook, url: "https://www.facebook.com/Jhunjhunwala.Aman" }

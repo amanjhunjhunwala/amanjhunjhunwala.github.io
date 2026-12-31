@@ -1,0 +1,23 @@
+---
+layout: home
+permalink: /404.html
+title: Page not found
+sitemap: false
+modules: [maze.js]
+---
+<main id="main" class="maze maze--lost" data-maze data-start="0.03,0.9" data-goal-char="2" data-goal-y="0.05">
+  <canvas aria-hidden="true"></canvas>
+  <div class="maze__in">
+    {% include nav.html %}
+    <h1 class="maze__name" data-glyphs>404</h1>
+    <p class="maze__intro"><span data-wall>There’s no page here. The robot is lost too, but it’s learning. <a href="{{ '/' | relative_url }}">Go to the home page</a></span></p>
+    <div class="maze__foot">
+      <p class="maze__count" data-wall="box"><strong data-crashes>0</strong> crashes</p>
+      <p class="maze__say" data-wall="box"><span data-status aria-live="polite"></span></p>
+      <p class="maze__buttons">
+        <button type="button" data-wall data-move>Move the goal</button>
+        <button type="button" data-wall data-pause>Pause</button>
+      </p>
+    </div>
+  </div>
+</main>

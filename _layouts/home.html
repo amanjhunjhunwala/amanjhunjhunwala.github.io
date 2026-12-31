@@ -1,0 +1,6 @@
+---
+layout: base
+---
+{{ content }}
+{% for m in page.modules %}<script type="module" src="{{ '/assets/js/' | append: m | relative_url }}"></script>
+{% endfor %}
