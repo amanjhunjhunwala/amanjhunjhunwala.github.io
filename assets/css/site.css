@@ -24,7 +24,7 @@
   --magenta: #e0047a;
   --yellow: #ffd60a;
   --company: #c4006a;
-  --role: #2a49c9;
+  --role: #2e6656; /* --unknown, deep enough to read */
   --gutter: clamp(1.15rem, 4vw, 4rem);
   --gap: clamp(5.5rem, 13vw, 11rem);
   color-scheme: light;
