@@ -13,8 +13,8 @@ redirect_from:
     <div class="cv__item">
       <h3>{{ j.org }}</h3>
       <p class="cv__role">{{ j.role }}</p>
-      <p class="cv__when">{{ j.when }}, {{ j.place }}</p>
-      <ul>{% for x in j.points %}<li>{{ x }}</li>{% endfor %}</ul>
+      <p class="cv__when">{{ j.when }}{% if j.place %}, {{ j.place }}{% endif %}</p>
+      {% if j.points %}<ul>{% for x in j.points %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
     </div>
     {% endfor %}
   </div>

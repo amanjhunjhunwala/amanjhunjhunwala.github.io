@@ -1,6 +1,6 @@
 title: Aman Jhunjhunwala
-tagline: Senior applied scientist
-description: Senior applied scientist at Microsoft, formerly NVIDIA. A CV you can run, with a robot learning to cross my name.
+tagline: AI at Graviton Research Capital
+description: I work on AI at Graviton Research Capital, after Microsoft and NVIDIA. A CV you can run, with a working demo for each project.
 url: https://amanjhunjhunwala.github.io
 baseurl: ""
 lang: en
@@ -44,7 +44,7 @@ plugins:
 defaults:
   - scope: { path: "" }
     values:
-      image: /images/card.png
+      image: /images/card.jpg
   - scope: { path: "", type: posts }
     values:
       layout: post

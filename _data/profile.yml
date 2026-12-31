@@ -1,8 +1,9 @@
 # The home page introduction and contact details.
 # Update `intro` first when your job changes. Jobs live in cv.yml.
 intro: >-
-  I’m a senior applied scientist at Microsoft in Delhi. Before that I was at
-  NVIDIA, teaching cars and robots to see and decide.
+  I work on AI at Graviton Research Capital. Before that I put new models to
+  work in PowerPoint at Microsoft, and taught cars and robots to see at NVIDIA.
+
 
 email_user: amanjjw
 email_host: gmail.com

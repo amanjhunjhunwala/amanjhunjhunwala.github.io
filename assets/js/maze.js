@@ -1,8 +1,8 @@
-// A robot learns to cross the page. The letters are its walls.
+// A robot learns to cross the 404 page. The digits are its walls.
 //
 // This is model-based reinforcement learning on a grid (Dyna style). The robot
 // starts with no map. It tries actions it hasn't tried, remembers which ones
-// ended in a crash, and once it has touched the goal it plans by sweeping value
+// were blocked, and once it has touched the goal it plans by sweeping value
 // updates over the transitions it has learned. It never reads `wall` except to
 // find out what happened when it moved.
 import { C, reduced } from './util.js';
@@ -10,20 +10,20 @@ import { C, reduced } from './util.js';
 const DX = [1, 1, 0, -1, -1, -1, 0, 1];
 const DY = [0, 1, 1, 1, 0, -1, -1, -1];
 const COST = DX.map((x, i) => Math.hypot(x, DY[i]));
-const UNTRIED = 0, FREE = 1, CRASH = 2;
+const UNTRIED = 0, FREE = 1, BLOCKED = 2;
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 
 export function maze(root) {
   const canvas = root.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  const crashOut = root.querySelector('[data-crashes]');
+  const bumpOut = root.querySelector('[data-bumps]');
   const statusOut = root.querySelector('[data-status]');
   const pauseBtn = root.querySelector('[data-pause]');
 
   let W, H, dpr, size, cols, rows, n;
   let wall, painted, model, tries, seen, dist, next;
   let field, fieldCtx, fieldImg, marks, marksCtx;
-  let robot, start, goal, phase, crashes, clock, budget, trail, pos, heading;
+  let robot, start, goal, phase, bumps, clock, budget, trail, pos, heading;
   let settled, dirty, raf = 0, last = 0, visible = true, paused = false;
 
   const at = (x, y) => y * cols + x;
@@ -110,7 +110,7 @@ export function maze(root) {
   // --- Learning ----------------------------------------------------------
 
   function bump(s, a) {
-    crashes++;
+    bumps++;
     const wx = (s % cols) + DX[a], wy = Math.floor(s / cols) + DY[a];
     if (wx < 0 || wy < 0 || wx >= cols || wy >= rows) return;
     marksCtx.beginPath();
@@ -123,7 +123,7 @@ export function maze(root) {
     tries[k]++;
     if (t < 0) {
       const wasFree = model[k] === FREE;
-      model[k] = CRASH;
+      model[k] = BLOCKED;
       bump(s, a);
       if (wasFree) replan();
       return s;
@@ -134,13 +134,13 @@ export function maze(root) {
     return t;
   }
 
-  // Prefer actions never tried, then the least tried, never a known crash.
+  // Prefer actions never tried, then the least tried, never one known to be blocked.
   function explore(s) {
     const spin = (Math.random() * 8) | 0;
     let best = -1, least = Infinity;
     for (let i = 0; i < 8; i++) {
       const a = (i + spin) & 7, k = s * 8 + a;
-      if (model[k] === CRASH) continue;
+      if (model[k] === BLOCKED) continue;
       const c = model[k] === UNTRIED ? -1 : tries[k];
       if (c < least) { least = c; best = a; }
     }
@@ -183,7 +183,7 @@ export function maze(root) {
   // --- Phases: learn -> plan -> drive -> rest ----------------------------
 
   const SAY = {
-    learn: 'It starts blind and finds the letters by running into them.',
+    learn: 'It starts without a map and learns the shapes by touch.',
     drive: 'It found a way through. Now it drives the route it learned.',
     rest: 'Arrived. Pick any spot and it will find its way there.',
     stuck: 'It’s walled in. Move the goal, or start over.',
@@ -237,10 +237,10 @@ export function maze(root) {
     while (budget >= 1) {
       budget--;
       if (robot === goal) break;
-      const before = crashes, a = greedy(robot);
+      const before = bumps, a = greedy(robot);
       if (a < 0) { enter('plan'); replan(); return; }
       robot = act(robot, a);
-      if (crashes > before) { hurry = true; enter('plan'); return; }
+      if (bumps > before) { hurry = true; enter('plan'); return; }
       heading = Math.atan2(DY[a], DX[a]);
       trail.push(robot);
     }
@@ -317,7 +317,7 @@ export function maze(root) {
     ctx.beginPath(); ctx.arc(pos.x, pos.y, b, 0, 7); ctx.fill(); ctx.stroke();
     ctx.fillStyle = C.free;
     ctx.beginPath(); ctx.arc(pos.x + Math.cos(heading) * b * 0.45, pos.y + Math.sin(heading) * b * 0.45, b * 0.26, 0, 7); ctx.fill();
-    if (crashOut) crashOut.textContent = crashes.toLocaleString('en');
+    if (bumpOut) bumpOut.textContent = bumps.toLocaleString('en');
   }
 
   function tick(t) {
@@ -367,12 +367,12 @@ export function maze(root) {
     marks = document.createElement('canvas'); marks.width = canvas.width; marks.height = canvas.height;
     marksCtx = marks.getContext('2d'); marksCtx.scale(dpr, dpr); marksCtx.fillStyle = C.magenta;
 
-    const [sx, sy] = ((W < 760 && root.dataset.startNarrow) || root.dataset.start).split(',').map(Number);
+    const [sx, sy] = root.dataset.start.split(',').map(Number);
     start = robot = nearest(sx * W, sy * H);
     const g = letters[+root.dataset.goalChar];
     goal = nearest(g.x + g.w / 2, g.y + g.h * +(root.dataset.goalY || 0.5), reachable(start));
     seen[start] = 1;
-    crashes = 0; clock = 0; budget = 0; trail = []; heading = 0; settled = true; dirty = true; home = hurry = false;
+    bumps = 0; clock = 0; budget = 0; trail = []; heading = 0; settled = true; dirty = true; home = hurry = false;
     pos = { x: cx(robot), y: cy(robot) };
     enter('learn');
     if (instant) solveNow();

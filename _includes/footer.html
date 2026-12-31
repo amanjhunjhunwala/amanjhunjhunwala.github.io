@@ -1,7 +1,6 @@
 {% assign p = site.data.profile %}
 <footer class="foot" id="contact">
   <div class="foot__in">
-    <img class="foot__photo" src="{{ '/images/portrait.jpg' | relative_url }}" width="558" height="720" alt="Aman smiling, in a plaid shirt" loading="lazy">
     <div class="foot__body">
       <h2>Say hello</h2>
       <p class="foot__mail"><a href="#contact" data-user="{{ p.email_user }}" data-host="{{ p.email_host }}">{{ p.email_user }} at {{ p.email_host | split: '.' | first }}</a></p>

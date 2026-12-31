@@ -12,8 +12,8 @@
 }
 
 /* The palette is a robot's map. Grey-green is unexplored, near-white is known.
-   Colour is reserved for data: pink is the agent, yellow is value, blue is
-   prediction. Keep in step with C in assets/js/util.js. */
+   Colour is reserved for the demos: pink is the agent, yellow is value, blue
+   is prediction. Keep in step with C in assets/js/util.js. */
 :root {
   --ink: #11181b;
   --soft: #46534f;
@@ -70,7 +70,21 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: 1.1rem var(--gutter); }
 .bar__name { font-weight: 800; text-decoration: none; padding: 0.6rem 0; }
 
-/* The maze */
+/* The opening photo */
+.hero { position: relative; min-height: max(100svh, 38rem); display: flex; flex-direction: column; background: #a3c4ea; }
+.hero > .nav { position: relative; z-index: 1; justify-content: flex-end; padding: 1.1rem var(--gutter); }
+.hero__text { position: relative; z-index: 1; width: min(38vw, 34rem); margin: clamp(1rem, 7svh, 5rem) 0 0 var(--gutter); pointer-events: none; }
+.hero h1 { font-size: clamp(2.2rem, 3.7vw, 3.6rem); white-space: nowrap; }
+.hero__intro { margin-top: 1rem; font-size: clamp(1.125rem, 1.5vw, 1.4rem); line-height: 1.42; font-weight: 500; }
+.hero__how { margin: 1.8rem 0 0.9rem; font-size: 1.0625rem; line-height: 1.42; max-width: 25rem; }
+.hero button { pointer-events: auto; }
+.hero__photo { position: absolute; inset: 0; overflow: hidden; cursor: crosshair; touch-action: pan-y; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 40%; }
+.hero__photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.hero__photo.is-ready canvas { opacity: 1; }
+@media (scripting: enabled) { .hero__photo:not(.is-ready) img { opacity: 0; } }
+
+/* The robot on the 404 page */
 .maze { position: relative; background: var(--unknown); cursor: crosshair; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 .maze canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .maze__in {
@@ -78,28 +92,21 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
   display: grid; grid-template: "nav nav" auto "name name" 1fr "foot foot" auto / 1fr 1fr;
 }
 .maze__in > .nav { grid-area: nav; justify-content: flex-end; }
-.maze__name {
-  grid-area: name; align-self: center; font-weight: 800; letter-spacing: 0.012em; line-height: 1.06;
-  font-size: min(13.1vw, 37svh); margin-left: -0.04em; font-kerning: none;
-}
-.maze__name > span { display: block; white-space: nowrap; }
-.maze__intro {
-  grid-area: name; justify-self: end; align-self: center; width: min(27rem, 42vw);
-  font-size: clamp(1.1rem, 1.55vw, 1.45rem); line-height: 1.42; font-weight: 500;
-  transform: translateY(calc(min(13.1vw, 37svh) * -0.56));
-}
+.maze__name { grid-area: name; align-self: center; font-weight: 800; letter-spacing: 0.012em; line-height: 0.95; font-size: min(33vw, 62svh); margin-left: -0.04em; font-kerning: none; }
+.maze__intro { grid-area: name; justify-self: end; align-self: center; width: min(17rem, 23vw); font-size: clamp(1.1rem, 1.55vw, 1.45rem); line-height: 1.42; font-weight: 500; }
 .maze__foot { grid-area: foot; display: grid; grid-template-columns: auto minmax(0, 32rem) auto; align-items: end; gap: 1rem 2.4rem; }
-.maze__count { min-width: calc(clamp(2.4rem, 4vw, 3.6rem) * 2.7 + 4.6rem); line-height: 1; font-weight: 700; display: flex; align-items: baseline; gap: 0.5rem; }
+.maze__count { min-width: calc(clamp(2.4rem, 4vw, 3.6rem) * 2.7 + 6.6rem); line-height: 1; font-weight: 700; display: flex; align-items: baseline; gap: 0.5rem; }
 .maze__count strong { font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .maze__say { line-height: 1.4; min-height: 2.8em; }
 .maze__buttons { justify-self: end; display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.maze--lost .maze__name { font-size: min(33vw, 62svh); line-height: 0.95; }
-.maze--lost .maze__intro { transform: none; width: min(17rem, 23vw); }
 
 /* Work */
 .lead { padding: var(--gap) var(--gutter) 0; display: grid; grid-template-columns: 7fr 4fr; gap: 1.5rem 6vw; align-items: start; }
 .lead p + p { margin-top: 1.2rem; }
 .job { margin-top: var(--gap); }
+.job--words { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 6vw; padding: 0 var(--gutter); }
+.job--words p { max-width: 36rem; }
+.job--words p + p { margin-top: 1.2rem; }
 .job__text > * + *, .job__text > div > * + * { margin-top: 1.2rem; }
 .job__text p { max-width: 34rem; }
 .job__with { color: var(--soft); font-size: 1.0625rem; line-height: 1.45; }
@@ -182,8 +189,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 
 /* Footer: the edge of the map */
 .foot { background: var(--unknown); }
-.foot__in { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 5vw; align-items: end; padding-right: var(--gutter); }
-.foot__photo { width: 100%; height: 100%; max-height: 34rem; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.06); mix-blend-mode: multiply; }
+.foot__in { padding: 0 var(--gutter); }
 .foot__body { padding: 3.5rem 0 1.8rem; }
 .foot__mail { font-size: clamp(1.7rem, 4.6vw, 3.9rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 0.5rem 0 1.6rem; }
 .foot__mail a { text-decoration-thickness: 0.06em; }
@@ -200,29 +206,31 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 
 @media (max-width: 760px) {
   body { font-size: 1.125rem; }
+  .hero > .nav { justify-content: space-between; }
+  .hero { min-height: 0; background: none; }
+  .hero > .nav { justify-content: space-between; }
+  .hero__text { width: auto; margin: 0.8rem var(--gutter) 1.4rem; }
+  .hero h1 { font-size: min(9.7vw, 3.6rem); }
+  .hero__photo { position: relative; inset: auto; height: max(56svh, 22rem); background: #a3c4ea; }
   .maze__in { grid-template: "nav" auto "name" 1fr "intro" auto "foot" auto / 1fr; gap: 1.2rem 0; padding-bottom: 1.4rem; }
   .maze__in > .nav { justify-content: space-between; }
-  .maze__name { font-size: 13.3vw; line-height: 1.12; }
-  .maze__intro, .maze--lost .maze__intro { grid-area: intro; justify-self: start; align-self: start; width: auto; max-width: 27rem; transform: none; }
+  .maze__name { font-size: 43vw; }
+  .maze__intro { grid-area: intro; justify-self: start; align-self: start; width: auto; max-width: 27rem; }
   .maze__foot { grid-template-columns: 1fr; gap: 0.7rem; }
   .maze__buttons button { padding-inline: 0.8em; }
-  .maze--lost .maze__name { font-size: 43vw; }
-  .lead, .job--road .job__text, .job__star .job__text, .job--sonar, .job--room, .job--sci, .lists, .cv { grid-template-columns: minmax(0, 1fr); }
+  .lead, .job--words, .job--road .job__text, .job__star .job__text, .job--sonar, .job--room, .job--sci, .lists, .cv { grid-template-columns: minmax(0, 1fr); }
   .job--room .job__text { grid-column: 1; }
   .job--sonar, .job--room { padding-inline: 0; }
   .job--sonar .job__text, .job--room .job__text { padding: 0 var(--gutter); }
   .job__controls p:first-child { flex-basis: 100%; }
   .job--star .job__controls { grid-template-columns: 1fr; }
   .job--star button { justify-self: start; }
-  .foot__in { grid-template-columns: 1fr; gap: 0; padding: 0; }
-  .foot__photo { max-height: 22rem; }
-  .foot__body { padding: 2rem var(--gutter) 1.6rem; }
-}
+  }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media print {
-  .bar .nav, .foot__photo, .foot__links, .skip { display: none; }
+  .bar .nav, .foot__links, .skip { display: none; }
   body { font-size: 10.5pt; }
   .page { padding: 0; }
   .page > h1 { font-size: 24pt; margin-bottom: 1rem; }

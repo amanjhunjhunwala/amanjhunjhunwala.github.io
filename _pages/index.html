@@ -5,36 +5,37 @@ title: Aman Jhunjhunwala
 redirect_from:
   - /about/
   - /about.html
-modules: [maze.js, sonar.js, road.js, room.js, scientist.js, star.js]
+modules: [focus.js, sonar.js, road.js, room.js, scientist.js, star.js]
 ---
-<header class="maze" data-maze data-start="0.02,0.93" data-start-narrow="0.08,0.56" data-goal-char="10" data-goal-y="0.52">
-  <canvas aria-hidden="true"></canvas>
-  <div class="maze__in">
-    {% include nav.html %}
-    <h1 class="maze__name" data-glyphs><span>Aman</span> <span>Jhunjhunwala</span></h1>
-    <p class="maze__intro"><span data-wall>{{ site.data.profile.intro }}</span></p>
-    <div class="maze__foot">
-      <p class="maze__count" data-wall="box"><strong data-crashes>0</strong> crashes</p>
-      <p class="maze__say" data-wall="box">A robot is learning to cross my name, live in your browser. <span data-status aria-live="polite"></span></p>
-      <p class="maze__buttons">
-        <button type="button" data-wall data-move>Move the goal</button>
-        <button type="button" data-wall data-forget>Start over</button>
-        <button type="button" data-wall data-pause>Pause</button>
-      </p>
-    </div>
+<header class="hero">
+  {% include nav.html %}
+  <div class="hero__text">
+    <h1>Aman Jhunjhunwala</h1>
+    <p class="hero__intro">{{ site.data.profile.intro }}</p>
+    <p class="hero__how">Vision models read a picture as patches. Sweep over this one to bring it into focus.</p>
+    <button type="button" data-focus-all>Show the whole photo</button>
+  </div>
+  <div class="hero__photo" data-focus>
+    <img src="{{ '/images/aman.jpg' | relative_url }}" width="2200" height="1538" alt="Aman smiling in sunglasses and a pink polo shirt, with green hills and blue sky behind him" fetchpriority="high">
+    <canvas aria-hidden="true"></canvas>
   </div>
 </header>
 
 <main id="main">
   <section class="lead" id="work">
-    <h2>Today I put new models to work in PowerPoint and Clipchamp</h2>
-    <div>
-      <p>At Microsoft I lead deployments of open-source models, and the work of plugging different models into the PowerPoint agent and finding out which are good, reliable and ready to ship. Before that I put multimodal models into Clipchamp’s mobile and desktop apps.</p>
-      <p>The rest of this page is how I got here. Each piece comes with a small working toy of the problem, rebuilt from scratch. They all run, so go ahead and poke them.</p>
-    </div>
+    <h2>Now I work on AI at Graviton Research Capital</h2>
+    <p>The rest of this page is how I got here. Most pieces come with a small working toy of the problem, rebuilt from scratch. They all run, so go ahead and poke them.</p>
   </section>
 
-  <article class="job job--sonar" data-sonar>
+  <article class="job job--words" id="microsoft">
+    <h2>Helping PowerPoint choose its models</h2>
+    <div>
+      <p>At Microsoft I led deployments of open-source models for PowerPoint and Clipchamp. I also led the work of plugging different models into the PowerPoint agent and finding out which were good, reliable and ready to ship. Before that I put multimodal models into Clipchamp’s mobile and desktop apps.</p>
+      <p class="job__with">Senior Applied Scientist, from 2024</p>
+    </div>
+  </article>
+
+  <article class="job job--sonar" id="nvidia" data-sonar>
     <div class="job__text">
       <h2>Seeing with sound</h2>
       <p>At NVIDIA I led the networks behind the machine learning stack for robots (Isaac) and cars (Drive), from architecture and training to models answering in 10 milliseconds on embedded hardware. Several patent filings came out of it, most about ultrasonic sensors.</p>
@@ -49,7 +50,7 @@ modules: [maze.js, sonar.js, road.js, room.js, scientist.js, star.js]
     <canvas tabindex="0" role="application" aria-label="Car park seen from above. A pink car maps parked cars using ultrasonic echoes. Use the arrow keys to drive."></canvas>
   </article>
 
-  <article class="job job--road" data-road>
+  <article class="job job--road" id="waterloo" data-road>
     <div class="job__text">
       <h2>Teaching a car to change its mind</h2>
       <div>
@@ -66,7 +67,7 @@ modules: [maze.js, sonar.js, road.js, room.js, scientist.js, star.js]
     </div>
   </article>
 
-  <article class="job job--room" data-room>
+  <article class="job job--room" id="eth" data-room>
     <div class="job__text">
       <h2>Giving a map a memory of what things are</h2>
       <p>A depth camera sees a cloud of points. At ETH Zurich’s Autonomous Systems Lab I used deep learning to work out which points were a chair and which were a wall, then stored that meaning in the 3D map itself. The networks ran live on a tablet.</p>
@@ -79,7 +80,7 @@ modules: [maze.js, sonar.js, road.js, room.js, scientist.js, star.js]
     <canvas role="img" aria-label="A 3D point cloud of a room. As the slider moves, points are coloured and named: table, chair, sofa, shelf, plant and lamp."></canvas>
   </article>
 
-  <article class="job job--sci" data-scientist>
+  <article class="job job--sci" id="caltech" data-scientist>
     <div class="job__text">
       <h2>Breeding a scientist</h2>
       <p>Project Maxwell at Caltech asked whether a machine could do physics by itself. I wrote fast evolutionary search on GPUs that ran virtual experiments and inferred the laws behind them. This one starts from random formulas and only gets the yellow dots.</p>
@@ -95,7 +96,7 @@ modules: [maze.js, sonar.js, road.js, room.js, scientist.js, star.js]
     <canvas role="img" aria-label="Chart of measurements, with many candidate formulas drawn as curves and the best one in pink."></canvas>
   </article>
 
-  <article class="job job--star" data-star>
+  <article class="job job--star" id="astropython" data-star>
     <div class="job__star">
       <div class="job__text">
         <h2>Python for people who look up</h2>

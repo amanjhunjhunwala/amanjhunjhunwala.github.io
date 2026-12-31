@@ -1,11 +1,15 @@
+# `when`, `place` and `points` are optional.
 experience:
+  - org: Graviton Research Capital
+    role: Artificial intelligence
+    when: Current
   - org: Microsoft
     role: Senior Applied Scientist, PowerPoint and Clipchamp
     place: Delhi, India
-    when: April 2024 to now
+    when: From April 2024
     points:
-      - Lead deployments of the latest open-source models for PowerPoint and Clipchamp workloads.
-      - Lead the integration and evaluation of the PowerPoint agent across several model deployments, comparing quality, reliability and production readiness.
+      - Led deployments of the latest open-source models for PowerPoint and Clipchamp workloads.
+      - Led the integration and evaluation of the PowerPoint agent across several model deployments, comparing quality, reliability and production readiness.
       - Earlier, deployed multimodal language and vision-language models for the Clipchamp mobile and desktop apps.
   - org: NVIDIA
     role: Senior AI R&D Engineer
