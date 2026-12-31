@@ -5,7 +5,7 @@ intro: >-
   work in PowerPoint at Microsoft, and taught cars and robots to see at NVIDIA.
 
 
-email_user: amanjjw
-email_host: gmail.com
+# Shown as plain text, never as a link, to keep spam bots away.
+email_text: amanjjw-at-gmail
 
 linkedin: "https://www.linkedin.com/in/amanjhunjhunwala"
