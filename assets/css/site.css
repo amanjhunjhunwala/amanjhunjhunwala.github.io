@@ -70,19 +70,16 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: 1.1rem var(--gutter); }
 .bar__name { font-weight: 800; text-decoration: none; padding: 0.6rem 0; }
 
-/* The opening photo */
-.hero { position: relative; min-height: max(100svh, 38rem); display: flex; flex-direction: column; background: #a3c4ea; }
+/* The opening photo. depth.js reads the img's position and scale to match it. */
+.hero { position: relative; min-height: clamp(36rem, 100svh, 95vw); display: flex; flex-direction: column; background: #a3c4ea; }
 .hero > .nav { position: relative; z-index: 1; justify-content: flex-end; padding: 1.1rem var(--gutter); }
-.hero__text { position: relative; z-index: 1; width: min(38vw, 34rem); margin: clamp(1rem, 7svh, 5rem) 0 0 var(--gutter); pointer-events: none; }
-.hero h1 { font-size: clamp(2.2rem, 3.7vw, 3.6rem); white-space: nowrap; }
+.hero__text { position: relative; z-index: 1; width: min(36vw, 34rem); margin: clamp(1rem, 9svh, 6.5rem) 0 0 var(--gutter); }
+.hero h1 { font-size: clamp(2rem, 3.7vw, 3.6rem); white-space: nowrap; }
 .hero__intro { margin-top: 1rem; font-size: clamp(1.125rem, 1.5vw, 1.4rem); line-height: 1.42; font-weight: 500; }
-.hero__how { margin: 1.8rem 0 0.9rem; font-size: 1.0625rem; line-height: 1.42; max-width: 25rem; }
-.hero button { pointer-events: auto; }
-.hero__photo { position: absolute; inset: 0; overflow: hidden; cursor: crosshair; touch-action: pan-y; }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 40%; }
+.hero__photo { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transform: scale(1.05); }
 .hero__photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .hero__photo.is-ready canvas { opacity: 1; }
-@media (scripting: enabled) { .hero__photo:not(.is-ready) img { opacity: 0; } }
 
 /* The robot on the 404 page */
 .maze { position: relative; background: var(--unknown); cursor: crosshair; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
@@ -211,7 +208,8 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
   .hero > .nav { justify-content: space-between; }
   .hero__text { width: auto; margin: 0.8rem var(--gutter) 1.4rem; }
   .hero h1 { font-size: min(9.7vw, 3.6rem); }
-  .hero__photo { position: relative; inset: auto; height: max(56svh, 22rem); background: #a3c4ea; }
+  .hero__photo { position: relative; inset: auto; height: max(58svh, 22rem); }
+  .hero__photo img { object-position: 63% 60%; }
   .maze__in { grid-template: "nav" auto "name" 1fr "intro" auto "foot" auto / 1fr; gap: 1.2rem 0; padding-bottom: 1.4rem; }
   .maze__in > .nav { justify-content: space-between; }
   .maze__name { font-size: 43vw; }

@@ -7,14 +7,14 @@ A Jekyll site, built by GitHub Pages from `master`. There is no other build step
 - Introduction, email and social links: `_data/profile.yml`
 - Jobs, patents, education and honours: `_data/cv.yml`
 - Project write-ups on the home page: `_pages/index.html`
-- Photo: `images/aman.jpg`. If you replace it, update `FACE` in `assets/js/focus.js` to where the face is
+- Photo: `images/aman.jpg`. The 3D effect also needs `aman-behind.jpg` (scenery with the person removed) and `aman-depth.webp` (outline, relief and hill depth in red, green and blue), so replace all three together
 - A new post: add `_posts/YYYY-MM-DD-title.md` with a `title` in the front matter
 
 ## Demos
 
 Each is one file in `assets/js`, and `util.js` holds the shared canvas loop and colours.
 
-- `focus.js`: the opening photo, which sharpens where the pointer goes
+- `depth.js`: the opening photo, whose viewpoint follows the pointer
 - `maze.js`: the robot on the 404 page that learns its way around the digits
 - `sonar.js`: occupancy mapping from ultrasonic echoes
 - `road.js`: lane-change planner

@@ -5,18 +5,16 @@ title: Aman Jhunjhunwala
 redirect_from:
   - /about/
   - /about.html
-modules: [focus.js, sonar.js, road.js, room.js, scientist.js, star.js]
+modules: [depth.js, sonar.js, road.js, room.js, scientist.js, star.js]
 ---
 <header class="hero">
   {% include nav.html %}
   <div class="hero__text">
     <h1>Aman Jhunjhunwala</h1>
     <p class="hero__intro">{{ site.data.profile.intro }}</p>
-    <p class="hero__how">Vision models read a picture as patches. Sweep over this one to bring it into focus.</p>
-    <button type="button" data-focus-all>Show the whole photo</button>
   </div>
-  <div class="hero__photo" data-focus>
-    <img src="{{ '/images/aman.jpg' | relative_url }}" width="2200" height="1538" alt="Aman smiling in sunglasses and a pink polo shirt, with green hills and blue sky behind him" fetchpriority="high">
+  <div class="hero__photo" data-depth data-behind="{{ '/images/aman-behind.jpg' | relative_url }}" data-map="{{ '/images/aman-depth.webp' | relative_url }}">
+    <img src="{{ '/images/aman.jpg' | relative_url }}" width="2200" height="1487" alt="Aman smiling in sunglasses and a pink polo shirt, with green hills and blue sky behind him" fetchpriority="high">
     <canvas aria-hidden="true"></canvas>
   </div>
 </header>
