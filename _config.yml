@@ -8,16 +8,10 @@ timezone: America/Los_Angeles
 
 author:
   name: Aman Jhunjhunwala
-  twitter: x_calibre13
-
-twitter:
-  username: x_calibre13
-  card: summary_large_image
 
 social:
   name: Aman Jhunjhunwala
   links:
-    - https://github.com/amanjhunjhunwala
     - https://www.linkedin.com/in/amanjhunjhunwala
 
 markdown: kramdown

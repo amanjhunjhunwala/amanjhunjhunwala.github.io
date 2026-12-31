@@ -1,16 +1,11 @@
 {% assign p = site.data.profile %}
 <footer class="foot" id="contact">
-  <div class="foot__in">
-    <div class="foot__body">
-      <h2>Say hello</h2>
-      <p class="foot__mail"><a href="#contact" data-user="{{ p.email_user }}" data-host="{{ p.email_host }}">{{ p.email_user }} at {{ p.email_host | split: '.' | first }}</a></p>
-      <ul class="foot__links">
-        {% for l in p.links %}<li><a href="{{ l.url }}" rel="me">{{ l.name }}</a></li>
-        {% endfor %}
-      </ul>
-      <p class="foot__fine">© {{ site.time | date: '%Y' }} Aman Jhunjhunwala. No cookies, no trackers. <a href="{{ '/terms/' | relative_url }}">Privacy</a> <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
-    </div>
+  <h2>Say hello</h2>
+  <div class="foot__ways">
+    <a href="#contact" data-user="{{ p.email_user }}" data-host="{{ p.email_host }}"><span>Email</span><strong>{{ p.email_user }} at {{ p.email_host | split: '.' | first }}</strong></a>
+    <a href="{{ p.linkedin }}" rel="me"><span>LinkedIn</span><strong>{{ site.author.name }}</strong></a>
   </div>
+  <p class="foot__fine">© {{ site.time | date: '%Y' }} Aman Jhunjhunwala. No cookies, no trackers. <a href="{{ '/terms/' | relative_url }}">Privacy</a> <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
 </footer>
 <script>
   document.querySelectorAll('[data-user]').forEach(function (a) {

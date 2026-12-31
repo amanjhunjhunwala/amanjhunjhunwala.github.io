@@ -5,7 +5,7 @@ title: Aman Jhunjhunwala
 redirect_from:
   - /about/
   - /about.html
-modules: [depth.js, sonar.js, road.js, room.js, scientist.js, star.js]
+modules: [depth.js, sketch.js, sonar.js, road.js, room.js, scientist.js, star.js]
 ---
 <header class="hero">
   {% include nav.html %}
@@ -22,22 +22,31 @@ modules: [depth.js, sonar.js, road.js, room.js, scientist.js, star.js]
 <main id="main">
   <section class="lead" id="work">
     <h2>Now I work on AI at Graviton Research Capital</h2>
-    <p>The rest of this page is how I got here. Most pieces come with a small working toy of the problem, rebuilt from scratch. They all run, so go ahead and poke them.</p>
   </section>
 
-  <article class="job job--words" id="microsoft">
-    <h2>Helping PowerPoint choose its models</h2>
-    <div>
+  <article class="job job--sketch" id="microsoft" data-sketch>
+    <div class="job__text">
+      <h2>Helping PowerPoint choose its models</h2>
       <p>At Microsoft I led deployments of open-source models for PowerPoint and Clipchamp. I also led the work of plugging different models into the PowerPoint agent and finding out which were good, reliable and ready to ship. Before that I put multimodal models into Clipchamp’s mobile and desktop apps.</p>
+      <p>The agent’s job is to get from a rough idea to a finished slide. This toy does it with a sketch: scribble a diagram and it tidies it up.</p>
       <p class="job__with">Senior Applied Scientist, 2024 to 2026</p>
+      <p class="tabs">
+        <button type="button" data-example>Another example</button>
+        <button type="button" data-undo>Undo</button>
+        <button type="button" data-clear>Clear</button>
+      </p>
+    </div>
+    <div class="job__slide">
+      <canvas role="img" aria-label="A blank slide to draw on. Rough boxes, circles, arrows and squiggles turn into neat, aligned shapes and text."></canvas>
+      <p data-status role="status">Draw boxes, circles, arrows, and squiggles for text.</p>
     </div>
   </article>
 
   <article class="job job--sonar" id="nvidia" data-sonar>
     <div class="job__text">
-      <h2>Seeing with sound</h2>
-      <p>At NVIDIA I led the networks behind the machine learning stack for robots (Isaac) and cars (Drive), from architecture and training to models answering in 10 milliseconds on embedded hardware. Several patent filings came out of it, most about ultrasonic sensors.</p>
-      <p>A parking sensor knows how far away something is, but not in which direction. Each blue arc is one echo. Drive around and let them add up to a map.</p>
+      <h2>Fusing radar, cameras and ultrasound</h2>
+      <p>At NVIDIA I led the networks behind the machine learning stack for robots (Isaac) and cars (Drive), from architecture and training to models answering in 10 milliseconds on embedded hardware. Our multimodal model combined radar, cameras and ultrasonic sensors, and several patent filings came out of the work.</p>
+      <p>This toy shows the ultrasonic part on its own. A parking sensor knows how far away something is, but not in which direction. Each blue arc is one echo. Drive around and let them add up to a map.</p>
       <p class="job__with">Two internships in 2018, then 2019 to 2024</p>
       <p class="tabs">
         <button type="button" data-truth aria-pressed="false">Show the real cars</button>
