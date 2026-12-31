@@ -16,7 +16,7 @@ Each is one file in `assets/js`, and `util.js` holds the shared canvas loop and 
 
 - `depth.js`: the opening photo, whose viewpoint follows the pointer
 - `maze.js`: the robot on the 404 page that learns its way around the digits
-- `sketch.js`: turns a rough drawing into a tidy slide
+- `redesign.js`: one slide that rearranges itself into new designs
 - `sonar.js`: occupancy mapping from ultrasonic echoes
 - `road.js`: lane-change planner
 - `room.js`: labelled point cloud

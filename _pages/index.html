@@ -5,7 +5,7 @@ title: Aman Jhunjhunwala
 redirect_from:
   - /about/
   - /about.html
-modules: [depth.js, sketch.js, sonar.js, road.js, room.js, scientist.js, star.js]
+modules: [depth.js, redesign.js, sonar.js, road.js, room.js, scientist.js, star.js]
 ---
 <header class="hero">
   {% include nav.html %}
@@ -20,18 +20,18 @@ modules: [depth.js, sketch.js, sonar.js, road.js, room.js, scientist.js, star.js
 </header>
 
 <main id="main">
+  <section class="writing">
+    <h2>Writing</h2>
+    <p>The ability to write long posts is a lost art. I fell victim to the attention deficit plaguing my generation.</p>
+    {% for post in site.posts limit: 4 %}
+    <a class="writing__post" href="{{ post.url | relative_url }}"><span>{{ post.title }}</span> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %Y' }}</time></a>
+    {% endfor %}
+  </section>
+
   <section class="work" id="work">
-    <h2>Work</h2>
+    <h2>Work History</h2>
 
-    <article class="job" id="graviton">
-      <header class="job__head">
-        <h3>Graviton Research Capital</h3>
-        <p>AI</p>
-        <p class="job__when">Since December 2026</p>
-      </header>
-    </article>
-
-    <article class="job job--sketch" id="microsoft" data-sketch>
+    <article class="job job--redesign" id="microsoft" data-redesign>
       <header class="job__head">
         <h3>Microsoft</h3>
         <p>Senior Applied Scientist</p>
@@ -42,12 +42,9 @@ modules: [depth.js, sketch.js, sonar.js, road.js, room.js, scientist.js, star.js
         <p>I led deployments of open-source models for PowerPoint and Clipchamp. I also led the work of plugging different models into the PowerPoint agent and finding out which were good, reliable and ready to ship. Before that I put multimodal models into Clipchamp’s mobile and desktop apps.</p>
       </div>
       <div class="job__toy">
-        <canvas role="img" aria-label="A blank slide to draw on. Rough boxes, circles, arrows and squiggles turn into neat, aligned shapes and text."></canvas>
+        <canvas role="img" aria-label="A slide titled Sunlight takes eight minutes to reach Earth. Sunlight reaches Mercury in 3 minutes, Venus in 6, Earth in 8 and Mars in 13."></canvas>
         <div class="job__controls">
-          <p data-status role="status">Draw boxes, circles, arrows, and squiggles for text.</p>
-          <button type="button" data-example>Another example</button>
-          <button type="button" data-undo>Undo</button>
-          <button type="button" data-clear>Clear</button>
+          <button type="button" data-next>Redesign this slide</button>
         </div>
       </div>
     </article>
@@ -173,13 +170,5 @@ modules: [depth.js, sketch.js, sonar.js, road.js, room.js, scientist.js, star.js
       </ul>
     </div>
     <p class="lists__end">I’m a product of the time, effort and mentorship of many generous people, and I’m grateful to all of them. <a href="{{ '/cv/' | relative_url }}">Read the full CV</a></p>
-  </section>
-
-  <section class="writing">
-    <h2>Writing</h2>
-    <p>The ability to write long posts is a lost art. I fell victim to the attention deficit plaguing my generation.</p>
-    {% for post in site.posts limit: 4 %}
-    <a class="writing__post" href="{{ post.url | relative_url }}"><span>{{ post.title }}</span> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%B %Y' }}</time></a>
-    {% endfor %}
   </section>
 </main>
