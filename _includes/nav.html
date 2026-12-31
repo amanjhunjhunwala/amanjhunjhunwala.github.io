@@ -1,6 +1,6 @@
 <nav class="nav" aria-label="Main">
   <a href="{{ '/#work' | relative_url }}" data-wall>Work</a>
-  <a href="{{ '/writing/' | relative_url }}" data-wall{% if page.url contains '/writing/' or page.layout == 'post' %} aria-current="{% if page.layout == 'post' %}true{% else %}page{% endif %}"{% endif %}>Writing</a>
+  <a href="{{ '/blogs/' | relative_url }}" data-wall{% if page.url contains '/blogs/' or page.layout == 'post' %} aria-current="{% if page.layout == 'post' %}true{% else %}page{% endif %}"{% endif %}>Blogs</a>
   <a href="{{ '/cv/' | relative_url }}" data-wall{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
   <a href="#contact" data-wall>Contact</a>
 </nav>

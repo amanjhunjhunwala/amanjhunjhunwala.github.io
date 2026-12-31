@@ -73,7 +73,9 @@ export function stage(canvas, { resize, frame, seen, maxDpr = 2 }) {
     const r = canvas.getBoundingClientRect();
     if (!r.width || (Math.abs(r.width - w) < 1 && Math.abs(r.height - h) < 1)) return;
     w = r.width; h = r.height;
-    resize?.(w, h, fit());
+    // Not every demo passes resize(), so size the canvas before calling it.
+    const dpr = fit();
+    resize?.(w, h, dpr);
     // Draw straight away, so there is never an empty box to scroll to.
     if (ctx) frame(ctx, w, h, 0);
     check();
